@@ -26,7 +26,7 @@ pub async fn http_handler(
 }
 
 async fn create_key(state: &AppState, store_private_key: bool) -> Result<RpcPayload, AppError> {
-    let pool = state.db_pools.master().await?;
+    let pool = state.db_pools.master();
     let k = key::create(pool, state.root_entity_uuid, store_private_key).await?;
 
     Ok(RpcPayload::CreateKey {

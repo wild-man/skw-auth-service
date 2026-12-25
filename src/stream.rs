@@ -50,7 +50,7 @@ async fn handle_message(
     // debug!("{:?}", method);
     match method {
         RpcMethod::CreateKey { store_private_key } => {
-            let pool = db_pools.master().await?;
+            let pool = db_pools.master();
 
             let k = key::create(pool, root_entity_uuid, store_private_key).await?;
 
